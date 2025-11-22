@@ -1,6 +1,6 @@
 {
   "name": "@seepine/hono-global-context",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "provide global context",
   "license": "MIT",
   "type": "module",
