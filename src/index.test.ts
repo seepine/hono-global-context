@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { describe, expect, it } from 'vitest'
-import { globalContextMiddleware } from './index'
+import { createGlobalContextMiddleware, type Ctx } from './index'
 
 declare module 'hono' {
   interface ContextVariableMap {
@@ -9,13 +9,19 @@ declare module 'hono' {
   }
 }
 
+declare global {
+  var ctx: Ctx
+}
+
 const calc = () => {
   return ctx.get().var.a + ctx.get().var.b
 }
 
 describe('Base', () => {
   const app = new Hono()
+  const { ctx, globalContextMiddleware } = createGlobalContextMiddleware()
   app.use(globalContextMiddleware())
+  globalThis.ctx = ctx
 
   app.use((c, next) => {
     c.set('a', 1)
